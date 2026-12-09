@@ -41,7 +41,7 @@ return {
     end,
     keys = {
       {
-        "<leader>r",
+        "<leader>s",
         function()
           require("config.sessions").open()
         end,

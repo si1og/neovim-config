@@ -88,6 +88,15 @@ return {
           { name = "path",                    priority = 10 },
         }),
       })
+
+      cmp.setup.filetype({ "sql", "mysql", "plsql" }, {
+        sources = cmp.config.sources({
+          { name = "vim-dadbod-completion", priority = 60 },
+          { name = "luasnip", priority = 40 },
+          { name = "buffer", priority = 20 },
+          { name = "path", priority = 10 },
+        }),
+      })
     end,
   },
 }

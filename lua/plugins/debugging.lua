@@ -6,7 +6,7 @@ return {
       "mfussenegger/nvim-dap",
       "nvim-neotest/nvim-nio",
     },
-    keys = { "<leader>ss", "<leader>Dx", "<leader>Dc", "<F10>", "<F11>", "<F12>", "<leader>b", "<leader>DC", "<leader>Dr", "<leader>Dj", "<leader>Dk" },
+    keys = { "<leader>Dt", "<leader>Dx", "<leader>Dc", "<F10>", "<F11>", "<F12>", "<leader>b", "<leader>DC", "<leader>Dr", "<leader>Dj", "<leader>Dk" },
     config = function()
       local dap = require("dap")
       local dapui = require("dapui")
@@ -61,7 +61,7 @@ return {
           numhl = 'DapBreakpoint'
         })
 
-      vim.keymap.set("n", "<leader>ss", dap.terminate, { desc = "Terminate" })
+      vim.keymap.set("n", "<leader>Dt", dap.terminate, { desc = "Terminate" })
 
       vim.keymap.set("n", "<leader>Dx", dap.clear_breakpoints, { desc = "Clear breakpoints" })
 
