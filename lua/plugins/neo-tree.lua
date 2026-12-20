@@ -69,10 +69,10 @@ return {
               added = "✚",
               modified = "",
               deleted = "✖",
-              renamed = "󰁕",
-              untracked = "",
-              ignored = "",
-              unstaged = "󰄱",
+              renamed = "",
+              untracked = "",
+              ignored = "",
+              unstaged = "",
               staged = "",
               conflict = "",
             },
@@ -104,7 +104,7 @@ return {
         },
 
         window = {
-          position = "right",
+          position = "left",
           width = 30,
           mapping_options = {
             noremap = true,
