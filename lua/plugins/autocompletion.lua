@@ -1,102 +1,74 @@
+local sql_sources = { "dadbod", "snippets", "buffer", "path" }
+
 return {
-  -- LSP source
-  { "hrsh7th/cmp-nvim-lsp", lazy = true },
-
-  -- Snippets
-  {
-    "L3MON4D3/LuaSnip",
-    lazy = true,
-    dependencies = {
-      "saadparwaiz1/cmp_luasnip",
-      "rafamadriz/friendly-snippets",
+  "saghen/blink.cmp",
+  version = "1.*",
+  dependencies = { "rafamadriz/friendly-snippets" },
+  opts = {
+    keymap = {
+      -- Preset merging treats <C-i> and <Tab> as the same key.
+      preset = "none",
+      ["<C-i>"] = { "show", "fallback" },
+      ["<C-Space>"] = { "show", "show_documentation", "hide_documentation" },
+      ["<C-CR>"] = { "select_and_accept", "fallback" },
+      ["<C-y>"] = { "select_and_accept", "fallback" },
+      ["<C-e>"] = { "cancel", "fallback" },
+      ["<C-n>"] = { "select_next", "fallback_to_mappings" },
+      ["<C-p>"] = { "select_prev", "fallback_to_mappings" },
+      ["<Down>"] = { "select_next", "fallback" },
+      ["<Up>"] = { "select_prev", "fallback" },
+      ["<C-b>"] = { "scroll_documentation_up", "fallback" },
+      ["<C-f>"] = { "scroll_documentation_down", "fallback" },
+      ["<C-k>"] = { "show_signature", "hide_signature", "fallback" },
+      ["<Tab>"] = { "snippet_forward", "fallback" },
+      ["<S-Tab>"] = { "snippet_backward", "fallback" },
     },
-  },
-
-  -- Icons for completion
-  { "onsails/lspkind-nvim", lazy = true },
-
-  -- Autocompletion engine
-  {
-    "hrsh7th/nvim-cmp",
-    event = "InsertEnter",
-    dependencies = {
-      "hrsh7th/cmp-nvim-lsp",
-      "L3MON4D3/LuaSnip",
-      "onsails/lspkind-nvim",
+    completion = {
+      list = { selection = { preselect = true, auto_insert = false } },
+      menu = {
+        border = "rounded",
+        draw = {
+          columns = {
+            { "label", "label_description", gap = 1 },
+            { "kind_icon", "kind", gap = 1 },
+            { "source_name" },
+          },
+          components = {
+            label = { width = { max = 50 } },
+            source_name = {
+              text = function(ctx)
+                return "[" .. ctx.source_name .. "]"
+              end,
+            },
+          },
+        },
+      },
+      documentation = { auto_show = true, window = { border = "rounded" } },
     },
-    config = function()
-      local cmp = require("cmp")
-      local luasnip = require("luasnip")
-      local lspkind = require('lspkind')
-
-      -- Load VSCode-style snippets
-      require("luasnip.loaders.from_vscode").lazy_load()
-
-      local confirm_completion = cmp.mapping.confirm({ select = true })
-
-      cmp.setup({
-        formatting = {
-          format = lspkind.cmp_format({
-            mode = "symbol_text",
-            maxwidth = 50,
-            ellipsis_char = "...",
-            before = function(entry, vim_item)
-              vim_item.kind = vim_item.kind:gsub("^%s*[%w%p]*%s*", "")
-              vim_item.menu = ({
-                nvim_lsp = "[LSP]",
-                luasnip = "[Snip]",
-                buffer = "[Buf]",
-                path = "[Path]",
-                nvim_lsp_signature_help = "[Sig]",
-              })[entry.source.name]
-              return vim_item
-            end,
-          }),
-
+    signature = { enabled = true, window = { border = "rounded" } },
+    cmdline = { completion = { menu = { auto_show = true } } },
+    sources = {
+      default = { "lsp", "path", "snippets", "buffer" },
+      per_filetype = {
+        lua = { inherit_defaults = true, "lazydev" },
+        sql = sql_sources,
+        mysql = sql_sources,
+        plsql = sql_sources,
+      },
+      providers = {
+        snippets = { name = "Snip" },
+        buffer = { name = "Buf" },
+        lazydev = {
+          name = "LazyDev",
+          module = "lazydev.integrations.blink",
+          -- Module names are available even when lua-language-server is not installed.
+          enabled = true,
+          score_offset = 100,
         },
-        snippet = {
-          expand = function(args)
-            luasnip.lsp_expand(args.body)
-          end,
-        },
-        window = {
-          completion = cmp.config.window.bordered({
-            border = "rounded",
-            winhighlight = "Normal:CmpPmenu,CursorLine:PmenuSel,Search:None",
-          }),
-          documentation = cmp.config.window.bordered({
-            border = "rounded",
-            winhighlight = "Normal:CmpPmenu,FloatBorder:CmpBorder,CursorLine:PmenuSel,Search:None",
-          })
-        },
-        mapping = cmp.mapping.preset.insert({
-          ["<C-b>"] = cmp.mapping.scroll_docs(-4),
-          ["<C-f>"] = cmp.mapping.scroll_docs(4),
-          ["<C-i>"] = cmp.mapping.complete(),
-          ["<C-e>"] = cmp.mapping.abort(),
-          ["<C-CR>"] = confirm_completion,
-          ["<C-y>"] = confirm_completion,
-          ["<C-n>"] = cmp.mapping.select_next_item(),
-          ["<C-p>"] = cmp.mapping.select_prev_item(),
-        }),
-
-        sources = cmp.config.sources({
-          { name = "nvim_lsp_signature_help", priority = 50 },
-          { name = "luasnip",                 priority = 40 },
-          { name = "nvim_lsp",                priority = 30 },
-          { name = "buffer",                  priority = 20 },
-          { name = "path",                    priority = 10 },
-        }),
-      })
-
-      cmp.setup.filetype({ "sql", "mysql", "plsql" }, {
-        sources = cmp.config.sources({
-          { name = "vim-dadbod-completion", priority = 60 },
-          { name = "luasnip", priority = 40 },
-          { name = "buffer", priority = 20 },
-          { name = "path", priority = 10 },
-        }),
-      })
-    end,
+        dadbod = { name = "Dadbod", module = "vim_dadbod_completion.blink", score_offset = 60 },
+      },
+    },
+    -- The portable xxh environment may not have a native fuzzy matcher.
+    fuzzy = { implementation = vim.env.NVIM_CONFIG_HS and "lua" or "prefer_rust" },
   },
 }

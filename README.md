@@ -8,6 +8,13 @@ debugging, formatting, named project sessions and automatic persistence.
 `Space` is used as the leader key. Leader mappings work with both English and
 Russian keyboard layouts.
 
+## Completion
+
+Blink completes code, paths, snippets, commands and searches. In Insert mode,
+use `Ctrl+Space` to open the menu, `Ctrl+N` and `Ctrl+P` to navigate, and
+`Ctrl+Y` or `Ctrl+Enter` to accept. `Ctrl+E` cancels. Use `Tab` and `Shift+Tab`
+to move between snippet fields and `Ctrl+K` to toggle signature help.
+
 ## Architecture
 
 The configuration uses Lua for Neovim integration and a small

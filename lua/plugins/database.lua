@@ -8,9 +8,9 @@ return {
       "DBUIFindBuffer",
     },
     dependencies = {
-      { "tpope/vim-dadbod", lazy = true },
       {
         "kristijanhusak/vim-dadbod-completion",
+        dependencies = { "tpope/vim-dadbod" },
         ft = { "sql", "mysql", "plsql" },
         lazy = true,
       },
