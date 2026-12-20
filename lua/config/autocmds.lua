@@ -6,6 +6,29 @@ vim.api.nvim_create_autocmd('TextYankPost', {
   end,
 })
 
+vim.api.nvim_create_autocmd("BufHidden", {
+  desc = "Close empty unnamed buffers when they leave the last window",
+  group = vim.api.nvim_create_augroup("close-empty-buffers", { clear = true }),
+  callback = function(event)
+    if event.file ~= "" then
+      return
+    end
+
+    -- BufHidden fires before the window finishes switching buffers.
+    vim.schedule(function()
+      local buf = event.buf
+      local info = vim.fn.getbufinfo(buf)[1]
+      if not info or info.hidden ~= 1 or info.listed ~= 1 or info.name ~= "" then
+        return
+      end
+      if vim.bo[buf].buftype == "" and info.changed == 0
+        and info.linecount == 1 and vim.fn.getbufline(buf, 1)[1] == "" then
+        vim.api.nvim_buf_delete(buf, {})
+      end
+    end)
+  end,
+})
+
 -- c++ configuration tab configuration
 vim.api.nvim_create_autocmd("FileType", {
   pattern = { "cpp", "c", "h", "hpp" },
