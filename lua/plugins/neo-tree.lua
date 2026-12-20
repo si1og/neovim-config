@@ -1,3 +1,15 @@
+local function open_external(state)
+  local node = state.tree:get_node()
+  if not node or (node.type ~= "file" and node.type ~= "directory") then
+    return
+  end
+
+  local _, err = vim.ui.open(node.path)
+  if err then
+    vim.notify(err, vim.log.levels.ERROR)
+  end
+end
+
 return {
   {
     "nvim-neo-tree/neo-tree.nvim",
@@ -109,6 +121,9 @@ return {
           mapping_options = {
             noremap = true,
             nowait = true,
+          },
+          mappings = {
+            ["gx"] = { open_external, desc = "Open in default application" },
           },
         },
 
