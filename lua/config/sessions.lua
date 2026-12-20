@@ -91,10 +91,6 @@ function M.open()
   local actions = require("telescope.actions")
   local action_state = require("telescope.actions.state")
 
-  local function translated(key)
-    return vim.fn.NvimConfigTranslateKeys(key)
-  end
-
   local picker
   local items, names = session_items()
 
@@ -197,11 +193,7 @@ function M.open()
       map("n", "<Tab>", open_selected)
       map("i", "<C-r>", rename_session)
       map("n", "r", rename_session)
-      map("n", translated("r"), rename_session)
       map("n", "d", delete_session)
-      map("n", translated("d"), delete_session)
-      map("n", translated("j"), actions.move_selection_next)
-      map("n", translated("k"), actions.move_selection_previous)
       return true
     end,
   })

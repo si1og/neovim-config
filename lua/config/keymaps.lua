@@ -13,6 +13,9 @@ vim.opt.langmap = table.concat({
   [=[ЁХЪЖЭБЮ;~{}:\"<>]=],
 }, ",")
 
+-- The Russian slash key sends a dot. Keep the standalone repeat command intact.
+vim.keymap.set("n", "<leader>.", "<leader>/", { remap = true, desc = "Search project" })
+
 local function quit_neovim(save_session)
   local persistence = require("persistence")
   if save_session then
@@ -104,6 +107,7 @@ vim.keymap.set({"v", "n"}, "<S-Tab>", "<gv", { silent = true })
 local buffer_nav = "<Plug>(buffer-nav)"
 vim.keymap.set("n", buffer_nav .. "[", "<cmd>bprevious<CR>" .. buffer_nav, { remap = true, silent = true })
 vim.keymap.set("n", buffer_nav .. "]", "<cmd>bnext<CR>" .. buffer_nav, { remap = true, silent = true })
+-- After the <Plug> prefix, repeated keys bypass langmap.
 vim.keymap.set("n", buffer_nav .. "х", "<cmd>bprevious<CR>" .. buffer_nav, { remap = true, silent = true })
 vim.keymap.set("n", buffer_nav .. "ъ", "<cmd>bnext<CR>" .. buffer_nav, { remap = true, silent = true })
 vim.keymap.set("n", "<leader>[", "<cmd>bprevious<CR>" .. buffer_nav, {

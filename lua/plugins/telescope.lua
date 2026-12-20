@@ -41,7 +41,6 @@ return {
             mappings = {
               n = {
                 d = require("telescope.actions").delete_buffer,
-                ["в"] = require("telescope.actions").delete_buffer,
               },
             },
           },

@@ -5,7 +5,8 @@ Zed and the terminal environment.
 
 The setup includes LSP support, Telescope search, Neo-tree, Git and Diffview,
 debugging, formatting, named project sessions and automatic persistence.
-`Space` is the leader key. Normal-mode shortcuts work in English and Russian.
+`Space` is the leader key. On Neovim 0.13+, the built-in `langmap` lets you
+use Normal-mode shortcuts in English and Russian without switching layouts.
 For example, `Option+J` and `Option+K` scroll the window without moving the
 cursor. In the Russian layout, use the same keys, `Option+О` and `Option+Л`.
 
@@ -27,8 +28,7 @@ The configuration uses Lua for Neovim integration and a small
 [`nvim-hs`](https://github.com/neovimhaskell/nvim-hs) provider for pure config
 logic. The Haskell code is split into three independent modules:
 
-- `KeyboardLayout` translates shortcuts for the Russian layout, including
-  modified keys on Neovim versions before 0.13.
+- `FileSearch` provides the binary file patterns excluded from Telescope searches.
 - `Session` decodes persistence session paths and branches.
 - `InputSource` converts macOS input-source identifiers into status-line labels.
 
