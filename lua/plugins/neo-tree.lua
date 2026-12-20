@@ -113,6 +113,7 @@ return {
         },
 
         filesystem = {
+          use_libuv_file_watcher = true,
           filtered_items = {
             visible = false,
             hide_dotfiles = false,
@@ -143,6 +144,15 @@ return {
           group_empty_dirs = true,
           show_unloaded = true,
         },
+      })
+
+      -- Neo-tree watches expanded directories only. Catch changes in closed subtrees too.
+      local events = require("neo-tree.events")
+      vim.api.nvim_create_autocmd({ "FocusGained", "TermLeave", "TermClose", "ShellCmdPost" }, {
+        group = vim.api.nvim_create_augroup("neo-tree-external-changes", { clear = true }),
+        callback = function()
+          events.fire_event(events.GIT_EVENT)
+        end,
       })
 
       ------------------------------------------------------------------
