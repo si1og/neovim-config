@@ -8,12 +8,17 @@ debugging, formatting, named project sessions and automatic persistence.
 `Space` is used as the leader key. Leader mappings work with both English and
 Russian keyboard layouts.
 
-## Completion
+## Completion and multiple cursors
 
 Blink completes code, paths, snippets, commands and searches. In Insert mode,
 use `Ctrl+Space` to open the menu, `Ctrl+N` and `Ctrl+P` to navigate, and
 `Ctrl+Y` or `Ctrl+Enter` to accept. `Ctrl+E` cancels. Use `Tab` and `Shift+Tab`
 to move between snippet fields and `Ctrl+K` to toggle signature help.
+
+On Neovim 0.13+, press `Q` to toggle a cursor or select lines and press `Q`
+to place a cursor on each line. Use `zq*` for all matches of the current word.
+`Ctrl+L` clears extra cursors and otherwise moves to the right split. `gQ`
+restores the last cursor set. Older versions use `vim-visual-multi`.
 
 ## Architecture
 

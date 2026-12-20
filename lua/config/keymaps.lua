@@ -125,7 +125,14 @@ vim.keymap.set("n", "<M-k>", "<C-y>", { desc = "Scroll up without moving cursor"
 vim.keymap.set("n", "<C-h>", "<C-w>h")
 vim.keymap.set("n", "<C-j>", "<C-w>j")
 vim.keymap.set("n", "<C-k>", "<C-w>k")
-vim.keymap.set("n", "<C-l>", "<C-w>l")
+local multicursor = vim.api.nvim_get_namespaces()["nvim.multicursor"]
+vim.keymap.set("n", "<C-l>", function()
+  if multicursor and #vim.api.nvim_buf_get_extmarks(0, multicursor, 0, -1, { limit = 1 }) > 0 then
+    vim.api.nvim_buf_clear_namespace(0, multicursor, 0, -1)
+    return
+  end
+  vim.cmd.wincmd({ args = { "l" }, count = vim.v.count1 })
+end, { desc = "Clear multicursors or move to the right split" })
 
 -- Add empty lines
 vim.keymap.set("n", "<leader>o", "o<Esc>")
