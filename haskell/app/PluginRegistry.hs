@@ -5,12 +5,15 @@ module PluginRegistry (pluginRegistry) where
 import Data.Maybe (fromMaybe)
 import FileSearch (binaryFilePatterns)
 import InputSource (inputSourceLabel)
-import KeyboardLayout (translateKeys, translateLeaders)
+import KeyboardLayout (translateKeys, translateLeaders, translateMappings)
 import Neovim
 import Session (SessionRef (..), decodeSession)
 
 translateLeadersRpc :: [String] -> Neovim () [String]
 translateLeadersRpc = pure . translateLeaders
+
+translateMappingsRpc :: [String] -> Neovim () [String]
+translateMappingsRpc = pure . translateMappings
 
 translateKeysRpc :: String -> Neovim () String
 translateKeysRpc = pure . translateKeys
@@ -35,6 +38,7 @@ configHelpers =
       { environment = (),
         exports =
           [ $(function "NvimConfigTranslateLeaders" 'translateLeadersRpc) Sync,
+            $(function "NvimConfigTranslateMappings" 'translateMappingsRpc) Sync,
             $(function "NvimConfigTranslateKeys" 'translateKeysRpc) Sync,
             $(function "NvimConfigDecodeSession" 'decodeSessionRpc) Sync,
             $(function "NvimConfigInputSourceLabel" 'inputSourceLabelRpc) Sync,

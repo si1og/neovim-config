@@ -3,7 +3,7 @@ module Main (main) where
 import Control.Monad (unless)
 import FileSearch (binaryFilePatterns)
 import InputSource (inputSourceLabel)
-import KeyboardLayout (translateKeys, translateLeader, translateLeaders)
+import KeyboardLayout (translateKeys, translateLeader, translateLeaders, translateMappings)
 import Session (SessionRef (..), decodeSession)
 import System.Exit (exitFailure)
 
@@ -15,6 +15,10 @@ main = do
           (translateLeaders ["<Space>ee", "gd", " qQ"] == [" уу", "", " йЙ"], "batched leader translation"),
           (translateKeys "rjk" == "кол", "Telescope key translation"),
           (translateKeys "/';" == ".эж", "Russian punctuation translation"),
+          (translateMappings ["<M-j>", "<M-k>", "<A-J>"] == ["<M-о>", "<M-л>", "<A-О>"], "Option shortcuts"),
+          (translateMappings ["<C-H>", "<C-W>d"] == ["<C-р>", "<C-ц>в"], "Ctrl shortcuts"),
+          (translateMappings ["gd", "]h", "<S-Space>["] == ["пв", "ър", "<S-Space>х"], "multi-key shortcuts"),
+          (translateMappings [" /", "/", "?", "<CR>", "<Plug>(test)", "пв"] == [" .", "", "", "", "", ""], "preserve commands and internal mappings"),
           ("%.[pP][nN][gG]$" `elem` binaryFilePatterns, "PNG search exclusion"),
           ("%.[pP][dD][fF]$" `elem` binaryFilePatterns, "PDF search exclusion"),
           (translateLeader "<Space>e<CR>" == Just " у<CR>", "special key is preserved"),

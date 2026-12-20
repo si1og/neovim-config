@@ -9,6 +9,8 @@ vim.opt.langmap = table.concat({
   "ЙЦУКЕНГШЩЗ;QWERTYUIOP",
   "ФЫВАПРОЛД;ASDFGHJKL",
   "ЯЧСМИТЬ;ZXCVBNM",
+  [=[ёхъжэбю;`[]\;'\,.]=],
+  [=[ЁХЪЖЭБЮ;~{}:\"<>]=],
 }, ",")
 
 local function quit_neovim(save_session)
@@ -120,6 +122,12 @@ vim.keymap.set("n", "<S-Space>]", "zo", { desc = "Open fold" })
 -- Scroll the window while keeping the cursor on the same buffer line.
 vim.keymap.set("n", "<M-j>", "<C-e>", { desc = "Scroll down without moving cursor" })
 vim.keymap.set("n", "<M-k>", "<C-y>", { desc = "Scroll up without moving cursor" })
+
+-- Some macOS terminals send the character composed by Option instead of Alt.
+-- J produces ∆ in both layouts. K produces љ in Russian PC and ˚ in US.
+vim.keymap.set("n", "∆", "<M-j>", { remap = true })
+vim.keymap.set("n", "љ", "<M-k>", { remap = true })
+vim.keymap.set("n", "˚", "<M-k>", { remap = true })
 
 -- Splits navigation
 vim.keymap.set("n", "<C-h>", "<C-w>h")

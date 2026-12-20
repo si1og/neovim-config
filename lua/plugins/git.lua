@@ -54,6 +54,7 @@ return {
           -- Navigation
           map("n", "]h", gs.next_hunk, "Next Hunk")
           map("n", "[h", gs.prev_hunk, "Prev Hunk")
+          require("config.russian_keymaps").sync_buffer(bufnr)
         end,
       })
     end,
