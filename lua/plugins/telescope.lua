@@ -40,7 +40,12 @@ return {
           buffers = {
             mappings = {
               n = {
-                d = require("telescope.actions").delete_buffer,
+                d = function(prompt_bufnr)
+                  local picker = require("telescope.actions.state").get_current_picker(prompt_bufnr)
+                  picker:delete_selection(function(entry)
+                    return require("config.buffers").close(entry.bufnr)
+                  end)
+                end,
               },
             },
           },

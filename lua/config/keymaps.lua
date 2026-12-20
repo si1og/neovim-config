@@ -91,12 +91,13 @@ vim.keymap.set({ "n", "v" }, "<leader>v", '"+p', { desc = "Paste from system cli
 vim.keymap.set("n", "<leader>V", '"+P', { desc = "Paste before from system clipboard" })
 
 -- Close current buffer
-vim.keymap.set("n", "<leader>c", "<cmd>confirm bdelete<CR>", {
+local buffers = require("config.buffers")
+vim.keymap.set("n", "<leader>c", buffers.close, {
   desc = "Close current buffer",
   nowait = true,
 })
 vim.keymap.set("n", "<leader>C", function()
-  vim.cmd("bdelete! ")
+  buffers.close(nil, true)
 end, { desc = "Force close current buffer", nowait = true })
 
 -- Tabs

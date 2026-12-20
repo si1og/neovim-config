@@ -153,6 +153,15 @@ return {
         },
 
         buffers = {
+          commands = {
+            buffer_delete = function(state)
+              local node = state.tree:get_node()
+              local buf = node and node.extra and node.extra.bufnr
+              if buf then
+                require("config.buffers").close(buf)
+              end
+            end,
+          },
           follow_current_file = {
             enabled = true,
           },

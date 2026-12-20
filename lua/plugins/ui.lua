@@ -4,6 +4,7 @@ return {
   dependencies = { "nvim-tree/nvim-web-devicons" },
   config = function()
     local bufferline = require("bufferline")
+    local close_buffer = require("config.buffers").close
     local bg = "#1a1612"
     local inactive = "#211c18"
     local active = "#2b2521"
@@ -16,6 +17,8 @@ return {
     bufferline.setup({
       options = {
         mode = "buffers",
+        close_command = close_buffer,
+        right_mouse_command = close_buffer,
         offsets = {
           {
             filetype = "neo-tree",
