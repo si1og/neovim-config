@@ -5,8 +5,8 @@ Zed and the terminal environment.
 
 The setup includes LSP support, Telescope search, Neo-tree, Git and Diffview,
 debugging, formatting, named project sessions and automatic persistence.
-`Space` is the leader key. On Neovim 0.13+, the built-in `langmap` lets you
-use Normal-mode shortcuts in English and Russian without switching layouts.
+`Space` is the leader key. Neovim's built-in `langmap` lets you use Normal-mode
+shortcuts in English and Russian without switching layouts.
 For example, `Option+J` and `Option+K` scroll the window without moving the
 cursor. In the Russian layout, use the same keys, `Option+О` and `Option+Л`.
 
@@ -17,10 +17,10 @@ use `Ctrl+Space` to open the menu, `Ctrl+N` and `Ctrl+P` to navigate, and
 `Ctrl+Y` or `Ctrl+Enter` to accept. `Ctrl+E` cancels. Use `Tab` and `Shift+Tab`
 to move between snippet fields and `Ctrl+K` to toggle signature help.
 
-On Neovim 0.13+, press `Q` to toggle a cursor or select lines and press `Q`
-to place a cursor on each line. Use `zq*` for all matches of the current word.
+Press `Q` to toggle a cursor or select lines and press `Q` to place a cursor on
+each line. Use `zq*` for all matches of the current word.
 `Ctrl+L` clears extra cursors and otherwise moves to the right split. `gQ`
-restores the last cursor set. Older versions use `vim-visual-multi`.
+restores the last cursor set.
 
 ## Architecture
 
@@ -39,7 +39,7 @@ themselves do not perform I/O or access editor state.
 
 ## Installation
 
-The required tools are Neovim, Git and
+The required tools are Neovim 0.13 or newer, Git and
 [`stack`](https://docs.haskellstack.org/en/stable/). Clone the repository and
 start Neovim:
 

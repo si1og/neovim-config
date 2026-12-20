@@ -137,9 +137,9 @@ vim.keymap.set("n", "˚", "<M-k>", { remap = true })
 vim.keymap.set("n", "<C-h>", "<C-w>h")
 vim.keymap.set("n", "<C-j>", "<C-w>j")
 vim.keymap.set("n", "<C-k>", "<C-w>k")
-local multicursor = vim.api.nvim_get_namespaces()["nvim.multicursor"]
+local multicursor = vim.api.nvim_create_namespace("nvim.multicursor")
 vim.keymap.set("n", "<C-l>", function()
-  if multicursor and #vim.api.nvim_buf_get_extmarks(0, multicursor, 0, -1, { limit = 1 }) > 0 then
+  if #vim.api.nvim_buf_get_extmarks(0, multicursor, 0, -1, { limit = 1 }) > 0 then
     vim.api.nvim_buf_clear_namespace(0, multicursor, 0, -1)
     return
   end

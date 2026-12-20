@@ -10,6 +10,5 @@ return {
     "selene.toml",
     "selene.yml",
   },
-  single_file_support = true,
 }
 

@@ -10,7 +10,7 @@ local function is_file_buffer(bufnr)
     return false
   end
 
-  local stat = (vim.uv or vim.loop).fs_stat(name)
+  local stat = vim.uv.fs_stat(name)
   return not stat or stat.type ~= "directory"
 end
 
@@ -83,7 +83,7 @@ end
 function M.remove_directory_buffers()
   for _, bufnr in ipairs(vim.api.nvim_list_bufs()) do
     local name = vim.api.nvim_buf_is_valid(bufnr) and vim.api.nvim_buf_get_name(bufnr) or ""
-    local stat = name ~= "" and (vim.uv or vim.loop).fs_stat(name) or nil
+    local stat = name ~= "" and vim.uv.fs_stat(name) or nil
     if stat and stat.type == "directory" then
       pcall(vim.api.nvim_buf_delete, bufnr, { force = true })
     end

@@ -25,7 +25,7 @@ return {
         numhl = false,
         linehl = false,
         word_diff = false,
-        watch_gitdir = { interval = 1000, follow_files = true },
+        watch_gitdir = { follow_files = true },
         attach_to_untracked = true,
         current_line_blame = true,
         current_line_blame_opts = {
@@ -48,12 +48,12 @@ return {
         },
         on_attach = function(bufnr)
           local gs = require("gitsigns")
-          local map = function(mode, lhs, rhs, desc)
-            vim.keymap.set(mode, lhs, rhs, { buffer = bufnr, desc = desc })
-          end
-          -- Navigation
-          map("n", "]h", gs.next_hunk, "Next Hunk")
-          map("n", "[h", gs.prev_hunk, "Prev Hunk")
+          vim.keymap.set("n", "]h", function()
+            gs.nav_hunk("next")
+          end, { buffer = bufnr, desc = "Next Hunk" })
+          vim.keymap.set("n", "[h", function()
+            gs.nav_hunk("prev")
+          end, { buffer = bufnr, desc = "Prev Hunk" })
         end,
       })
     end,
