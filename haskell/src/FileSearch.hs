@@ -52,7 +52,6 @@ binaryExtensions =
     "rar",
     "so",
     "sqlite",
-    "svg",
     "tar",
     "tiff",
     "ttf",
